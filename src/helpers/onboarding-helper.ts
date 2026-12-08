@@ -9,10 +9,11 @@ import type { Locale } from "@/types/next-intl-type"
 export async function requireOnboardingStep(pathname: OnboardingPath) {
   const locale = (await getLocale()) as Locale
   const user = await requireUser(locale)
-  const draft = await guardOnboardingDraft({
+  
+  const { draft, names, birthDate } = await guardOnboardingDraft({
     userId: user.id,
     locale,
     pathname,
   })
-  return { user, draft }
+  return { user, draft, names, birthDate }
 }

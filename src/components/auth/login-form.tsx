@@ -60,9 +60,9 @@ export function LoginForm({
 
   useEffect(() => {
     if (urlError) {
-      toast.error(t("messages.ERROR"))
+      toast.error(t("messages.error"))
     } else if (!state.success && state.error) {
-      toast.error(t(`messages.${state.error}`))
+      toast.error(state.error)
     }
   }, [state, t, urlError])
 

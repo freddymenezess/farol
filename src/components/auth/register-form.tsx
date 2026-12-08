@@ -31,7 +31,7 @@ import {
 import { Separator } from "@/components/ui/separator"
 import { GoogleButton } from "@/components/auth/google-button"
 import { Link } from "@/i18n/navigation"
-import { cn } from "@/lib/utils"
+import { cn, messages } from "@/lib/utils"
 import { signUpAction } from "@/actions/auth/register-action"
 
 import type { Locale } from "@/types/next-intl-type"
@@ -61,12 +61,9 @@ export function RegisterForm({
 
   useEffect(() => {
     if (errors.signup?.[0]) {
-      toast.error(t(`messages.${errors.signup[0]}`))
+      toast.error(errors.signup[0])
     }
   }, [errors.signup, t])
-
-  const messages = (codes?: string[]) =>
-    codes?.map((code) => ({ message: t(`messages.${code}`) }))
 
   const passwordToggle = (
     <InputGroupAddon align="inline-end">

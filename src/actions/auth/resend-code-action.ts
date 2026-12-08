@@ -1,5 +1,7 @@
 "use server"
 
+import { getTranslations } from "next-intl/server"
+
 import {
   RESEND_COOLDOWN_SECONDS,
   getPendingVerification,
@@ -7,41 +9,65 @@ import {
 } from "@/lib/cookies/pending-verification"
 import { createClient } from "@/lib/supabase/server"
 
-import type { ActionResult } from "@/types/action-result-type"
+import type { ResendCodeResult } from "@/types/action-result-type"
+import type { Locale } from "@/types/next-intl-type"
 
-export async function resendCodeAction(): Promise<
-  ActionResult<{ retryAfter: number }>
-> {
+export async function resendCodeAction(
+  locale: Locale
+): Promise<ResendCodeResult> {
+  const t = await getTranslations({
+    locale,
+    namespace: "CheckEmail.messages",
+  })
+
   const pending = await getPendingVerification()
+
   if (!pending) {
-    return { success: false, error: "SESSION_EXPIRED" }
+    return { success: false as const, error: t("sessionExpired") }
   }
 
   const wait = Math.ceil((pending.resendAvailableAt - Date.now()) / 1000)
+
   if (wait > 0) {
     return {
-      success: false,
-      error: "WAIT_ASK_EMAIL",
-      retryAfter: wait,
+      success: false as const,
+      error: t("waitAskEmail"),
+      values: { retryAfter: wait },
     }
   }
 
   const supabase = await createClient()
+
   const { error } = await supabase.auth.resend({
     type: "signup",
     email: pending.email,
   })
 
   if (error) {
-    if (error.code === "OVER_EMAIL_SEND_RATE_LIMIT") {
+    if (error.code === "over_email_send_rate_limit") {
       const seconds = Number(error.message.match(/(\d+) seconds/)?.[1] ?? 60)
+
       await setPendingVerification(pending.email, seconds)
-      return { success: false, error: "Aguarda um pouco.", retryAfter: seconds }
+
+      return {
+        success: false as const,
+        error: t("overEmailSendRateLimit"),
+        values: { retryAfter: seconds },
+      }
     }
+
     console.error("resend error:", error)
-    return { success: false, error: "ERROR_SENDIND_CODE" }
+
+    return {
+      success: false as const,
+      error: t("errorSendindCode"),
+    }
   }
 
   await setPendingVerification(pending.email)
-  return { success: true, data: { retryAfter: RESEND_COOLDOWN_SECONDS } }
+
+  return {
+    success: true as const,
+    data: { retryAfter: RESEND_COOLDOWN_SECONDS },
+  }
 }

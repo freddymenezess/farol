@@ -18,13 +18,6 @@ erDiagram
   Int geoname_id UK
   String name
 }
-"cities" {
-  String id PK
-  String region_id FK
-  Int geoname_id UK
-  String name
-  Int population "nullable"
-}
 "users" {
   String id PK
   String email UK
@@ -32,8 +25,8 @@ erDiagram
   String middle_names "nullable"
   String last_name "nullable"
   String nickname "nullable"
+  DateTime birth_date "nullable"
   Role role
-  DateTime adult_confirmed_at "nullable"
   DateTime privacy_consent_at "nullable"
   DateTime created_at
 }
@@ -46,15 +39,15 @@ erDiagram
 }
 "emigrant_profiles" {
   String user_id PK,FK
-  String destination_city_id FK
-  String current_city_id FK
+  String destination_region_id FK
+  String current_region_id FK
   EmigrantPurpose purpose
   DateTime expected_date "nullable"
   EmigrantState state
 }
 "host_profiles" {
   String user_id PK,FK
-  String city_id FK
+  String region_id FK
 }
 "host_verifications" {
   String host_id PK,FK
@@ -70,14 +63,13 @@ erDiagram
   DateTime verified_at "nullable"
   String reviewed_by FK "nullable"
 }
-"regions" }o--|| "countries" : countries
-"cities" }o--|| "regions" : regions
+"regions" }o--|| "countries" : country
 "onboarding_drafts" |o--|| "users" : user
 "emigrant_profiles" |o--|| "users" : user
-"emigrant_profiles" }o--|| "cities" : destinationCity
-"emigrant_profiles" }o--|| "cities" : currentCity
+"emigrant_profiles" }o--|| "regions" : destinationRegion
+"emigrant_profiles" }o--|| "regions" : currentRegion
 "host_profiles" |o--|| "users" : user
-"host_profiles" }o--|| "cities" : city
+"host_profiles" }o--|| "regions" : region
 "host_verifications" }o--|| "countries" : country
 "host_verifications" |o--|| "host_profiles" : host
 "host_verifications" }o--o| "users" : reviewed
@@ -99,16 +91,6 @@ Properties as follows:
 - `geoname_id`:
 - `name`:
 
-### `cities`
-
-Properties as follows:
-
-- `id`:
-- `region_id`:
-- `geoname_id`:
-- `name`:
-- `population`:
-
 ### `users`
 
 Properties as follows:
@@ -119,8 +101,8 @@ Properties as follows:
 - `middle_names`:
 - `last_name`:
 - `nickname`:
+- `birth_date`:
 - `role`:
-- `adult_confirmed_at`:
 - `privacy_consent_at`:
 - `created_at`:
 
@@ -139,8 +121,8 @@ Properties as follows:
 Properties as follows:
 
 - `user_id`:
-- `destination_city_id`:
-- `current_city_id`:
+- `destination_region_id`:
+- `current_region_id`:
 - `purpose`:
 - `expected_date`:
 - `state`:
@@ -150,7 +132,7 @@ Properties as follows:
 Properties as follows:
 
 - `user_id`:
-- `city_id`:
+- `region_id`:
 
 ### `host_verifications`
 

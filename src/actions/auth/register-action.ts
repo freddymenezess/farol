@@ -1,6 +1,7 @@
 "use server"
 
 import { z } from "zod"
+import { getTranslations } from "next-intl/server"
 
 import { createClient } from "@/lib/supabase/server"
 import { setPendingVerification } from "@/lib/cookies/pending-verification"
@@ -16,6 +17,11 @@ export async function signUpAction(
   _prevState: RegisterState,
   formData: FormData
 ): Promise<RegisterState> {
+  const t = await getTranslations({
+    locale,
+    namespace: "Register.messages",
+  })
+
   const parsed = registerSchema.safeParse({
     email: formData.get("email"),
     password: formData.get("password"),
@@ -23,9 +29,18 @@ export async function signUpAction(
   })
 
   if (!parsed.success) {
+    const fieldErrors = z.flattenError(parsed.error).fieldErrors
+
     return {
       success: false as const,
-      error: z.flattenError(parsed.error).fieldErrors,
+      error: {
+        ...(fieldErrors.email && {
+          email: fieldErrors.email.map((message) => t(message)),
+        }),
+        ...(fieldErrors.password && {
+          password: fieldErrors.password.map((message) => t(message)),
+        }),
+      },
       values: {
         email: String(formData.get("email") ?? ""),
       },
@@ -35,24 +50,28 @@ export async function signUpAction(
   const { email, password } = parsed.data
 
   const supabase = await createClient()
+
   const {
     error,
-    data: { user },
+    data: { user, session },
   } = await supabase.auth.signUp({
-    email: email,
-    password: password,
+    email,
+    password,
   })
-
-  await setPendingVerification(email)
 
   if (error || !user) {
     console.error("Falha ao se cadastrar:", error?.message)
 
     return {
       success: false as const,
-      error: { signup: ["REGISTRATION_FAILED"] },
+      error: { signup: [t("registrationFailed")] },
       values: { email },
     }
+  }
+
+  if (!session) {
+    await setPendingVerification(email)
+    redirect({ href: "/sign/up/identity", locale })
   }
 
   const href = await resolveDestination(user.id)

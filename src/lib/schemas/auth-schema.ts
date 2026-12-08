@@ -1,28 +1,27 @@
 import { z } from "zod"
 
 export const loginSchema = z.object({
-  email: z.email("INVALID_EMAIL_ADDRESS"),
-  password: z.string().nonempty("PASSWORD_REQUIRED"),
+  email: z.email("invalidEmailAddress"),
+  password: z.string().nonempty("passwordRequired"),
 })
 
 export const registerSchema = z
   .object({
-    email: z.email("INVALID_EMAIL_ADDRESS"),
-    password: z.string().min(8, "TOO_SMALL"),
+    email: z.email("invalidEmailAddress"),
+    password: z.string().min(8, "tooSmall"),
     confirmPassword: z.string(),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    path: ["confirmPassword"],
-    message: "PASSWORD_NO_MATCH",
+    path: ["password"],
+    message: "passwordNoMatch",
   })
 
 export const resetSchema = z
   .object({
-    password: z.string().min(8, "TOO_SMALL"),
+    password: z.string().min(8, "tooSmall"),
     confirmPassword: z.string(),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: "PASSWORD_NO_MATCH",
-    path: ["password"]
+    message: "passwordNoMatch",
+    path: ["password"],
   })
-

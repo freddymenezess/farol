@@ -1,6 +1,8 @@
 "use server"
 
 import { z } from "zod"
+import { getTranslations } from "next-intl/server"
+
 import { redirect } from "@/i18n/navigation"
 import { createClient } from "@/lib/supabase/server"
 import { resetSchema } from "@/lib/schemas/auth-schema"
@@ -16,6 +18,11 @@ export async function resetPasswordAction(
   _prevState: ResetPasswordState,
   formData: FormData
 ): Promise<ResetPasswordState> {
+  const t = await getTranslations({
+    locale,
+    namespace: "Reset.messages",
+  })
+
   const { id: userId } = await requireUser(locale)
 
   const parsed = resetSchema.safeParse({
@@ -28,7 +35,7 @@ export async function resetPasswordAction(
 
     return {
       success: false as const,
-      error: errors.password ? errors.password[0] : "",
+      error: errors.password ? t(errors.password[0]) : "",
     }
   }
 
@@ -39,11 +46,19 @@ export async function resetPasswordAction(
   })
 
   if (error) {
-    if (error.code === "same_password")
-      return { success: false as const, error: "SAME_PASSWORD" }
+    if (error.code === "same_password") {
+      return {
+        success: false as const,
+        error: t("samePassword"),
+      }
+    }
 
     console.error("Falha ao definir nova palavra-passe:", error.message)
-    return { success: false as const, error: "ERROR" }
+
+    return {
+      success: false as const,
+      error: t("error"),
+    }
   }
 
   await clearPasswordRecovery()

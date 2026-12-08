@@ -7,8 +7,8 @@ export default function RootLayout({
 }) {
   return (
     <section className="flex min-h-svh flex-col items-center bg-card">
-      <Logo />
-      <div className="flex w-full flex-1 items-center justify-stretch">
+      <Logo className="max-w-md" />
+      <div className="flex w-full flex-1 items-center justify-center">
         {children}
       </div>
     </section>

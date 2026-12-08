@@ -7,5 +7,10 @@ export type ActionResult<TData = never, TError = string, TValues = never> =
       success: false
       error: TError
       values?: TValues
-      retryAfter?: number
     }
+
+export type ResendCodeResult = ActionResult<
+  { retryAfter: number },
+  string,
+  { retryAfter: number }
+>

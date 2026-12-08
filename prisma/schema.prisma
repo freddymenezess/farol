@@ -34,27 +34,13 @@ model Region {
   geonameId   Int    @unique @map("geoname_id")
   name        String
 
-  cities City[]
+  country Country @relation(fields: [countryCode], references: [isoCode])
 
-  countries Country @relation(fields: [countryCode], references: [isoCode])
-
-  @@map("regions")
-}
-
-model City {
-  id         String @id @default(uuid()) @db.Uuid
-  regionId   String @map("region_id") @db.Uuid
-  geonameId  Int    @unique @map("geoname_id")
-  name       String
-  population Int?
-
-  regions Region @relation(fields: [regionId], references: [id])
-
-  emigrantDestinations EmigrantProfile[] @relation("DestinationCity")
-  emigrantCurrents     EmigrantProfile[] @relation("CurrentCity")
+  emigrantDestinations EmigrantProfile[] @relation("DestinationRegion")
+  emigrantCurrents     EmigrantProfile[] @relation("CurrentRegion")
   hostProfiles         HostProfile[]
 
-  @@map("cities")
+  @@map("regions")
 }
 
 enum Role {
@@ -72,8 +58,8 @@ model User {
   middleNames      String?   @map("middle_names")
   lastName         String?   @map("last_name")
   nickname         String?
+  birthDate        DateTime? @map("birth_date") @db.Date
   role             Role      @default(USER)
-  adultConfirmedAt DateTime? @map("adult_confirmed_at")
   privacyConsentAt DateTime? @map("privacy_consent_at")
   createdAt        DateTime  @default(now()) @map("created_at")
 
@@ -96,7 +82,7 @@ model OnboardingDraft {
   userId    String          @id @map("user_id") @db.Uuid
   role      OnboardingRole?
   step      Int
-  answers      Json
+  answers   Json
   expiresAt DateTime        @map("expires_at")
 
   user User @relation(fields: [userId], references: [id])
@@ -119,27 +105,27 @@ enum EmigrantState {
 }
 
 model EmigrantProfile {
-  userId            String          @id @map("user_id") @db.Uuid
-  destinationCityId String          @map("destination_city_id") @db.Uuid
-  currentCityId     String          @map("current_city_id") @db.Uuid
-  purpose           EmigrantPurpose
-  expectedDate      DateTime?       @map("expected_date") @db.Date
-  state             EmigrantState   @default(ON_THE_WAY)
+  userId              String          @id @map("user_id") @db.Uuid
+  destinationRegionId String          @map("destination_region_id") @db.Uuid
+  currentRegionId     String          @map("current_region_id") @db.Uuid
+  purpose             EmigrantPurpose
+  expectedDate        DateTime?       @map("expected_date") @db.Date
+  state               EmigrantState   @default(ON_THE_WAY)
 
   user User @relation(fields: [userId], references: [id])
 
-  destinationCity City @relation("DestinationCity", fields: [destinationCityId], references: [id])
-  currentCity     City @relation("CurrentCity", fields: [currentCityId], references: [id])
+  destinationRegion Region @relation("DestinationRegion", fields: [destinationRegionId], references: [id])
+  currentRegion     Region @relation("CurrentRegion", fields: [currentRegionId], references: [id])
 
   @@map("emigrant_profiles")
 }
 
 model HostProfile {
-  userId String @id @map("user_id") @db.Uuid
-  cityId String @map("city_id") @db.Uuid
+  userId   String @id @map("user_id") @db.Uuid
+  regionId String @map("region_id") @db.Uuid
 
-  user User @relation(fields: [userId], references: [id])
-  city City @relation(fields: [cityId], references: [id])
+  user   User   @relation(fields: [userId], references: [id])
+  region Region @relation(fields: [regionId], references: [id])
 
   hostVerifications HostVerification[]
 

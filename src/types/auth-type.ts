@@ -2,7 +2,7 @@ import type { ActionResult } from "./action-result-type"
 
 export type LoginState = ActionResult<
   never,
-  "INVALID_CREDENTIALS" | undefined,
+  string | undefined,
   { email: string }
 >
 

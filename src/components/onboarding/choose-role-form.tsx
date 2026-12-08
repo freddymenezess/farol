@@ -7,18 +7,29 @@ import { toast } from "sonner"
 
 import { RoleOption } from "@/components/onboarding/role-option"
 import { Button } from "@/components/ui/button"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
 import { RadioGroup } from "@/components/ui/radio-group"
 import { chooseRole } from "@/actions/onboarding/choose-role-action"
 import { cn } from "@/lib/utils"
 
+import type { OnboardingRole } from "@/generated/prisma/enums"
 import type { Locale } from "@/types/next-intl-type"
 
 export function ChoosePaperForm({
   className,
   locale,
+  role = "EMIGRANT",
 }: {
   className?: string
   locale: Locale
+  role: OnboardingRole
 }) {
   const t = useTranslations("Paper")
   const [isPending, startTransition] = useTransition()
@@ -35,19 +46,19 @@ export function ChoosePaperForm({
   }
 
   return (
-    <div className={cn("flex items-center p-6", className)}>
-      <div className="mx-auto flex w-full max-w-md flex-col gap-8">
-        <header className="flex flex-col gap-2">
-          <h1 id="role-title" className="font-heading text-xl font-semibold">
-            {t("title")}
-          </h1>
-          <p className="text-sm text-muted-foreground">{t("description")}</p>
-        </header>
+    <Card className={cn("w-full max-w-md shadow-none ring-0 bg-transparent", className)}>
+      <CardHeader>
+        <CardTitle id="role-title" className="text-xl font-semibold">
+          {t("title")}
+        </CardTitle>
+        <CardDescription>{t("description")}</CardDescription>
+      </CardHeader>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+      <CardContent>
+        <form id="role-form" onSubmit={handleSubmit}>
           <RadioGroup
             name="role"
-            defaultValue="EMIGRANT"
+            defaultValue={role}
             aria-labelledby="role-title"
             className="gap-4"
           >
@@ -64,12 +75,20 @@ export function ChoosePaperForm({
               icon={Home04Icon}
             />
           </RadioGroup>
-
-          <Button type="submit" disabled={isPending} spinner={isPending}>
-            {t("continue")}
-          </Button>
         </form>
-      </div>
-    </div>
+      </CardContent>
+
+      <CardFooter>
+        <Button
+          type="submit"
+          form="role-form"
+          className="w-full"
+          disabled={isPending}
+          spinner={isPending}
+        >
+          {t("continue")}
+        </Button>
+      </CardFooter>
+    </Card>
   )
 }

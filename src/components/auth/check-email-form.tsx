@@ -56,7 +56,7 @@ export function CheckEmailForm({
   const { secondsLeft, restart } = useCountdown(initialSecondsLeft)
 
   useEffect(() => {
-    if (error) toast.error(t(`messages.${error}`))
+    if (error) toast.error(error)
   }, [t, error])
 
   function handleVerify(value: string) {
@@ -75,13 +75,13 @@ export function CheckEmailForm({
   function handleResend() {
     setError(null)
     startResend(async () => {
-      const result = await resendCodeAction()
+      const result = await resendCodeAction(locale)
       if (result.success) {
         restart(result.data.retryAfter)
         return
       }
       setError(result.error)
-      if (result.retryAfter) restart(result.retryAfter)
+      if (result.values?.retryAfter) restart(result.values.retryAfter)
     })
   }
 

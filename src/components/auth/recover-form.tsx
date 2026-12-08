@@ -21,29 +21,36 @@ import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
 import type { RequestPasswordRecoveryState } from "@/types/auth-type"
+import type { Locale } from "@/types/next-intl-type"
 
 const initialState: RequestPasswordRecoveryState = {
   success: false,
   error: "",
 }
 
-export function RecoverForm({ className }: { className?: string }) {
+export function RecoverForm({
+  className,
+  locale,
+}: {
+  className?: string
+  locale: Locale
+}) {
   const t = useTranslations("Recover")
   const [state, formAction, isPending] = useActionState<
     RequestPasswordRecoveryState,
     FormData
-  >(requestPasswordRecoveryAction, initialState)
+  >(requestPasswordRecoveryAction.bind(null, locale), initialState)
 
   const searchParams = useSearchParams()
   const urlError = searchParams.get("error") || undefined
 
   useEffect(() => {
     if (urlError) {
-      toast.error(t("messages.ERROR"))
+      toast.error(t("messages.error"))
     } else if (!state.success && state.error) {
-      toast.error(t(`messages.${state.error}`))
+      toast.error(state.error)
     } else if (state.success) {
-      toast.success(t("messages.SUCCESS"))
+      toast.success(t("messages.success"))
     }
   }, [state, t, urlError])
 
@@ -54,7 +61,9 @@ export function RecoverForm({ className }: { className?: string }) {
         action={formAction}
       >
         <CardHeader>
-          <CardTitle className="text-xl font-semibold col-span-2">{t("title")}</CardTitle>
+          <CardTitle className="col-span-2 text-xl font-semibold">
+            {t("title")}
+          </CardTitle>
           <CardDescription className="col-span-2">
             {t("description")}
           </CardDescription>

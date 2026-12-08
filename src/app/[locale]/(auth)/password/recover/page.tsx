@@ -12,5 +12,5 @@ export default async function Page({
 
   await redirectIfAuthenticated(locale)
 
-  return <RecoverForm />
+  return <RecoverForm locale={locale} />
 }

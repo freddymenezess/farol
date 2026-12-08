@@ -10,4 +10,7 @@ export function safeNext(next: string | null | undefined) {
   return next
 }
 
+export const messages = (errors?: string[]) =>
+  errors?.map((err) => ({ message: err }))
+
 export { cn } from "cn"

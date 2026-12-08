@@ -19,8 +19,8 @@
     "hidePassword": "Esconder palavra-passe",
     "showPassword": "Mostrar palavra-passe",
     "messages": {
-      "INVALID_CREDENTIALS": "Email ou palavra-passe incorretos. Verifica os teus dados e tenta novamente.",
-      "ERROR": "Não foi possível iniciar sessão. Tenta novamente mais tarde."
+      "invalidCredentials": "Email ou palavra-passe incorretos. Verifica os teus dados e tenta novamente.",
+      "error": "Não foi possível iniciar sessão. Tenta novamente mais tarde."
     }
   },
   "Recover": {
@@ -31,11 +31,11 @@
     "submit": "Enviar instruções",
     "backToLogin": "Voltar ao início de sessão",
     "messages": {
-      "INVALID_EMAIL_ADDRESS": "Introduz um endereço de email válido.",
-      "OVER_EMAIL_SEND_RATE_LIMIT": "Impossível enviar o email. Tenta novamente mais tarde.",
-      "SEND_FAILED": "Falha ao enviar o email. Verifica os dados e tenta novamente.",
-      "ERROR": "Ocorreu um erro. Tenta novamente mais tarde.",
-      "SUCCESS": "As intruções foram enviadas para o teu endereço de email"
+      "invalidEmailAddress": "Introduz um endereço de email válido.",
+      "overEmailSendRateLimit": "Impossível enviar o email. Tenta novamente mais tarde.",
+      "sendFailed": "Falha ao enviar o email. Verifica os dados e tenta novamente.",
+      "error": "Ocorreu um erro. Tenta novamente mais tarde.",
+      "success": "As intruções foram enviadas para o teu endereço de email"
     }
   },
   "Reset": {
@@ -50,11 +50,12 @@
     "hidePassword": "Esconder palavra-passe",
     "showPassword": "Mostrar palavra-passe",
     "messages": {
-      "ERROR": "Ocorreu um erro. Tenta novamente mais tarde.",
-      "OVER_EMAIL_SEND_RATE_LIMIT": "",
-      "SUCCESS": "Palavra-passe alterada com sucesso",
-      "SAME_PASSWORD": "A nova palavra-passe não pode ser igual a anterior",
-      "PASSWORD_NO_MATCH": "As palavras-passe não coincidem."
+      "error": "Ocorreu um erro. Tenta novamente mais tarde.",
+      "overEmailSendRateLimit": "",
+      "success": "Palavra-passe alterada com sucesso",
+      "samePassword": "A nova palavra-passe não pode ser igual a anterior",
+      "passwordNoMatch": "As palavras-passe não coincidem.",
+      "tooSmall": "A palavra-passe deve ter pelo menos 8 caracteres."
     }
   },
   "Register": {
@@ -78,13 +79,13 @@
     "hidePassword": "Esconder palavra-passe",
     "showPassword": "Mostrar palavra-passe",
     "messages": {
-      "INVALID_EMAIL_ADDRESS": "Introduz um endereço de email válido.",
-      "PASSWORD_NO_MATCH": "As palavras-passe não coincidem.",
-      "TOO_SMALL": "A palavra-passe deve ter pelo menos 8 caracteres.",
-      "PASSWORD_REQUIRED": "A palavra-passe é obrigatória.",
-      "REGISTRATION_FAILED": "Não foi possível criar a tua conta. Tenta novamente mais tarde.",
-      "SUCCESS": "Conta criada com sucesso!",
-      "ERROR": "Ocorreu um erro inesperado. Tenta novamente mais tarde."
+      "invalidEmailAddress": "Introduz um endereço de email válido.",
+      "passwordNoMatch": "As palavras-passe não coincidem.",
+      "tooSmall": "A palavra-passe deve ter pelo menos 8 caracteres.",
+      "passwordRequired": "A palavra-passe é obrigatória.",
+      "registrationFailed": "Não foi possível criar a tua conta. Tenta novamente mais tarde.",
+      "success": "Conta criada com sucesso!",
+      "error": "Ocorreu um erro inesperado. Tenta novamente mais tarde."
     }
   },
   "CheckEmail": {
@@ -100,15 +101,15 @@
     "resendCode": "Reenviar código",
     "backToLogin": "Utilizar outro email",
     "messages": {
-      "INVALID_CODE": "Código inválido. Verifica os dígitos e tenta novamente.",
-      "CODE_EXPIRED": "Este código expirou. Solicita um novo código.",
-      "VERIFICATION_FAILED": "Não foi possível verificar o teu email. Tenta novamente mais tarde.",
-      "SUCCESS": "Email verificado com sucesso!",
-      "ERROR": "Ocorreu um erro inesperado. Tenta novamente mais tarde.",
-      "SESSION_EXPIRED": "A tua sessão expirou. Inicia sessão novamente.",
-      "WAIT_ASK_EMAIL": "Aguarda um pouco antes de solicitar outro código.",
-      "ERROR_SENDIND_CODE": "Não foi possível reenviar o código. Tenta novamente.",
-      "OVER_EMAIL_SEND_RATE_LIMIT": "Atingiste o limite de envio de emails. Tenta novamente mais tarde."
+      "invalidCode": "Código inválido. Verifica os dígitos e tenta novamente.",
+      "codeExpired": "Este código expirou. Solicita um novo código.",
+      "verificationFailed": "Não foi possível verificar o teu email. Tenta novamente mais tarde.",
+      "success": "Email verificado com sucesso!",
+      "error": "Ocorreu um erro inesperado. Tenta novamente mais tarde.",
+      "sessionExpired": "A tua sessão expirou. Inicia sessão novamente.",
+      "waitAskEmail": "Aguarda um pouco antes de solicitar outro código.",
+      "errorSendindCode": "Não foi possível reenviar o código. Tenta novamente.",
+      "overEmailSendRateLimit": "Atingiste o limite de envio de emails. Tenta novamente mais tarde."
     }
   },
   "Paper": {
@@ -124,9 +125,44 @@
     },
     "continue": "Continuar",
     "messages": {
-      "NO_ROLE_SELECTED": "Escolhe um papel para continuar.",
-      "DRAFT_EXPIRED": "O tempo para concluir este processo expirou. Começa novamente.",
-      "FAILED_SAVE_ROLE": "Não foi possível guardar a tua escolha. Tenta novamente."
+      "noRoleSelected": "Escolhe um papel para continuar.",
+      "draftExpired": "O tempo para concluir este processo expirou. Começa novamente.",
+      "failedSaveRole": "Não foi possível guardar a tua escolha. Tenta novamente."
+    }
+  },
+  "Emigrant": {
+    "personalData": {
+      "title": "Os teus dados pessoais",
+      "description": "Precisamos dos teus dados pessoais para dar continuidade ao teu registo.",
+      "nameLabel": "Nome",
+      "firstNamePlaceholder": "Primeiro nome",
+      "lastNamePlaceholder": "Sobrenome",
+      "locationLabel": "Onde vives atualmente",
+      "countryPlaceholder": "País atual",
+      "regionLabel": "Província ou região",
+      "countryEmpty": "Nenhuma país encontrada",
+      "regionEmpty": "Nenhuma região encontrada",
+      "regionPlaceholder": "Região atual",
+      "cityPlaceholder": "Cidade atual",
+      "submit": "Continuar",
+      "loadError": "Não foi possível carregar as cidades. Tenta escolher o país novamente.",
+      "birthDateLabel": "Data de nascimento",
+      "dayPlaceholder": "Dia",
+      "monthPlaceholder": "Mês",
+      "yearPlaceholder": "Ano"
+    },
+    "messages": {
+      "firstNameRequired": "O primeiro nome é obrigatório.",
+      "firstNameTooLong": "O primeiro nome não pode ultrapassar 60 caracteres.",
+      "middleNamesTooLong": "Os nomes do meio não podem ultrapassar 120 caracteres.",
+      "lastNameRequired": "O apelido é obrigatório.",
+      "lastNameTooLong": "O apelido não pode ultrapassar 60 caracteres.",
+      "currentRegionInvalid": "Seleciona uma região válida.",
+      "saveError": "Não foi possível guardar os teus dados. Tenta novamente mais tarde.",
+      "birthDateRequired": "A data de nascimento é obrigatória.",
+      "birthDateInvalid": "Introduz uma data de nascimento válida.",
+      "birthDateFuture": "A data de nascimento não pode estar no futuro.",
+      "birthDateUnderage": "Tens de ter 18 anos ou mais para usar o Farol."
     }
   }
 }
