@@ -8,6 +8,7 @@ import { setPendingVerification } from "@/lib/cookies/pending-verification"
 import { registerSchema } from "@/lib/schemas/auth-schema"
 import { redirect } from "@/i18n/navigation"
 import { resolveDestination } from "@/services/auth/resolve-destination-service"
+import { ROUTES } from "@/lib/utils"
 
 import type { RegisterState } from "@/types/auth-type"
 import type { Locale } from "@/types/next-intl-type"
@@ -19,7 +20,7 @@ export async function signUpAction(
 ): Promise<RegisterState> {
   const t = await getTranslations({
     locale,
-    namespace: "Register.messages",
+    namespace: "auth.messages",
   })
 
   const parsed = registerSchema.safeParse({
@@ -40,8 +41,11 @@ export async function signUpAction(
         ...(fieldErrors.password && {
           password: fieldErrors.password.map((message) => t(message)),
         }),
+        ...(fieldErrors.confirmPassword && {
+          confirmPassword: fieldErrors.confirmPassword.map((message) => t(message)),
+        }),
       },
-      values: {
+        values: {
         email: String(formData.get("email") ?? ""),
       },
     }
@@ -71,7 +75,7 @@ export async function signUpAction(
 
   if (!session) {
     await setPendingVerification(email)
-    redirect({ href: "/sign/up/identity", locale })
+    redirect({ href: ROUTES.auth.identity, locale })
   }
 
   const href = await resolveDestination(user.id)

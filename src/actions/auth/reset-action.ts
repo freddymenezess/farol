@@ -20,7 +20,7 @@ export async function resetPasswordAction(
 ): Promise<ResetPasswordState> {
   const t = await getTranslations({
     locale,
-    namespace: "Reset.messages",
+    namespace: "auth.messages",
   })
 
   const { id: userId } = await requireUser(locale)

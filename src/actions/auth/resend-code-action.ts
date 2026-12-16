@@ -17,7 +17,7 @@ export async function resendCodeAction(
 ): Promise<ResendCodeResult> {
   const t = await getTranslations({
     locale,
-    namespace: "CheckEmail.messages",
+    namespace: "auth.messages",
   })
 
   const pending = await getPendingVerification()
@@ -69,5 +69,6 @@ export async function resendCodeAction(
   return {
     success: true as const,
     data: { retryAfter: RESEND_COOLDOWN_SECONDS },
+    message: t("successResendCode"),
   }
 }

@@ -12,7 +12,7 @@ export const registerSchema = z
     confirmPassword: z.string(),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    path: ["password"],
+    path: ["confirmPassword"],
     message: "passwordNoMatch",
   })
 
@@ -22,6 +22,6 @@ export const resetSchema = z
     confirmPassword: z.string(),
   })
   .refine((data) => data.password === data.confirmPassword, {
+    path: ["confirmPassword"],
     message: "passwordNoMatch",
-    path: ["password"],
   })

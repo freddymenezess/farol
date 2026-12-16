@@ -2,8 +2,7 @@ import { Logo } from "@/components/ui/logo"
 import { ChoosePaperForm } from "@/components/onboarding/choose-role-form"
 import { OnboardingCarousel } from "@/components/onboarding/carousel"
 import { requireOnboardingStep } from "@/helpers/onboarding-helper"
-
-import { ROUTES } from "@/lib/onboarding-steps"
+import { ROUTES } from "@/lib/utils"
 
 import type { Locale } from "@/types/next-intl-type"
 
@@ -12,7 +11,7 @@ export default async function Page({
 }: {
   params: Promise<{ locale: Locale }>
 }) {
-  const { draft } = await requireOnboardingStep(ROUTES.role)
+  const { draft } = await requireOnboardingStep(ROUTES.onboarding.role)
 
   const { locale } = await params
 

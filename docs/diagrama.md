@@ -18,6 +18,13 @@ erDiagram
   Int geoname_id UK
   String name
 }
+"cities" {
+  String id PK
+  String region_id FK
+  Int geoname_id UK
+  String name
+  Int population "nullable"
+}
 "users" {
   String id PK
   String email UK
@@ -47,29 +54,40 @@ erDiagram
 }
 "host_profiles" {
   String user_id PK,FK
-  String region_id FK
+  String city_id FK
+  SpaceType space_type
+  Int vacancies
+  String description "nullable"
+}
+"host_addresses" {
+  String host_id PK,FK
+  String address_line
+  String postal_code "nullable"
 }
 "host_verifications" {
   String host_id PK,FK
   HostStatus status
   DocumentType document_type
   String issuing_country FK
-  String document_number "nullable"
-  String document_image_path "nullable"
+  String document_number_encrypted "nullable"
+  String document_front_path "nullable"
+  String document_back_path "nullable"
   String residence_proof_path "nullable"
+  String selfie_path "nullable"
   String document_hash "nullable"
   String rejection_reason "nullable"
-  String selfie_path "nullable"
   DateTime verified_at "nullable"
   String reviewed_by FK "nullable"
 }
 "regions" }o--|| "countries" : country
+"cities" }o--|| "regions" : region
 "onboarding_drafts" |o--|| "users" : user
 "emigrant_profiles" |o--|| "users" : user
 "emigrant_profiles" }o--|| "regions" : destinationRegion
 "emigrant_profiles" }o--|| "regions" : currentRegion
 "host_profiles" |o--|| "users" : user
-"host_profiles" }o--|| "regions" : region
+"host_profiles" }o--|| "cities" : city
+"host_addresses" |o--|| "host_profiles" : host
 "host_verifications" }o--|| "countries" : country
 "host_verifications" |o--|| "host_profiles" : host
 "host_verifications" }o--o| "users" : reviewed
@@ -90,6 +108,16 @@ Properties as follows:
 - `country_code`:
 - `geoname_id`:
 - `name`:
+
+### `cities`
+
+Properties as follows:
+
+- `id`:
+- `region_id`:
+- `geoname_id`:
+- `name`:
+- `population`:
 
 ### `users`
 
@@ -132,7 +160,18 @@ Properties as follows:
 Properties as follows:
 
 - `user_id`:
-- `region_id`:
+- `city_id`:
+- `space_type`:
+- `vacancies`:
+- `description`:
+
+### `host_addresses`
+
+Properties as follows:
+
+- `host_id`:
+- `address_line`:
+- `postal_code`:
 
 ### `host_verifications`
 
@@ -142,11 +181,12 @@ Properties as follows:
 - `status`:
 - `document_type`:
 - `issuing_country`:
-- `document_number`:
-- `document_image_path`:
+- `document_number_encrypted`:
+- `document_front_path`:
+- `document_back_path`:
 - `residence_proof_path`:
+- `selfie_path`:
 - `document_hash`:
 - `rejection_reason`:
-- `selfie_path`:
 - `verified_at`:
 - `reviewed_by`:

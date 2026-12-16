@@ -41,7 +41,7 @@ export function ResetForm({
   className?: string
   locale: Locale
 }) {
-  const t = useTranslations("Reset")
+  const t = useTranslations("auth.reset")
   const [showPassword, setShowPassword] = useState(false)
   const [state, formAction, isPending] = useActionState<
     ResetPasswordState,

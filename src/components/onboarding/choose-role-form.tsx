@@ -31,7 +31,7 @@ export function ChoosePaperForm({
   locale: Locale
   role: OnboardingRole
 }) {
-  const t = useTranslations("Paper")
+  const t = useTranslations("onboarding.role")
   const [isPending, startTransition] = useTransition()
 
   function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
@@ -41,7 +41,7 @@ export function ChoosePaperForm({
     startTransition(async () => {
       const state = await chooseRole(locale, formData)
 
-      if (state.error) toast.error(state.error)
+      if (!state.success) toast.error(state.error)
     })
   }
 

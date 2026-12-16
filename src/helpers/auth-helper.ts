@@ -9,6 +9,7 @@ export async function redirectIfAuthenticated(locale: Locale, next?: string) {
 
   if (user) {
     const href = await resolveDestination(user.id, next)
+    
     redirect({ href, locale })
   }
 }

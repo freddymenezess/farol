@@ -2,6 +2,7 @@ export type ActionResult<TData = never, TError = string, TValues = never> =
   | {
       success: true
       data: TData
+      message: string
     }
   | {
       success: false

@@ -1,0 +1,7 @@
+{
+  "button": { "google": "Continuar com Google" },
+  "messages": {
+    "error": "Ocorreu um erro. Tenta novamente mais tarde.",
+    "success": "Operação concluída com sucesso."
+  }
+}

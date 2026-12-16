@@ -46,7 +46,7 @@ export function CheckEmailForm({
   initialSecondsLeft,
   locale,
 }: CheckEmailFormProps) {
-  const t = useTranslations("CheckEmail")
+  const t = useTranslations("auth.checkEmail")
 
   const [code, setCode] = useState("")
   const [error, setError] = useState<string | null>(null)
@@ -64,9 +64,9 @@ export function CheckEmailForm({
 
     setError(null)
     startVerify(async () => {
-      const result = await verifyCodeAction(locale, value)
-      if (result && !result.success) {
-        setError(result.error)
+      const state = await verifyCodeAction(locale, value)
+      if (state && !state.success) {
+        setError(state.error)
         setCode("")
       }
     })
@@ -75,13 +75,13 @@ export function CheckEmailForm({
   function handleResend() {
     setError(null)
     startResend(async () => {
-      const result = await resendCodeAction(locale)
-      if (result.success) {
-        restart(result.data.retryAfter)
+      const state = await resendCodeAction(locale)
+      if (state.success) {
+        restart(state.data.retryAfter)
         return
       }
-      setError(result.error)
-      if (result.values?.retryAfter) restart(result.values.retryAfter)
+      setError(state.error)
+      if (state.values?.retryAfter) restart(state.values.retryAfter)
     })
   }
 
@@ -97,7 +97,7 @@ export function CheckEmailForm({
       </CardHeader>
 
       <CardContent>
-        <Field>
+        <Field className="gap-6">
           <div className="flex items-center justify-between">
             <FieldLabel htmlFor="otp-verification">{t("codeLabel")}</FieldLabel>
             <Button

@@ -12,10 +12,8 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 
-const MIN_AGE = 18
-const MAX_YEARS_BACK = 150
-
 type Option = { value: string; label: string }
+type YearRange = { from: number; to: number }
 
 function getDaysInMonth(month: number | null, year: number | null) {
   if (!month) return 31
@@ -31,6 +29,16 @@ function parseDefault(value?: string) {
     month: String(Number(match[2])),
     day: String(Number(match[3])),
   }
+}
+
+function buildYearOptions({ from, to }: YearRange): Option[] {
+  const step = from <= to ? 1 : -1
+  const length = Math.abs(to - from) + 1
+
+  return Array.from({ length }, (_, i) => {
+    const value = String(from + i * step)
+    return { value, label: value }
+  })
 }
 
 type DatePartSelectProps = {
@@ -50,7 +58,10 @@ function DatePartSelect({
 }: DatePartSelectProps) {
   return (
     <Select items={options} value={value} onValueChange={onChange}>
-      <SelectTrigger className="w-full text-base md:text-sm" aria-invalid={invalid}>
+      <SelectTrigger
+        className="w-full text-base md:text-sm"
+        aria-invalid={invalid}
+      >
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
       <SelectContent>
@@ -64,21 +75,25 @@ function DatePartSelect({
   )
 }
 
-type DateOfBirthFieldProps = {
+type DatePickerFieldProps = {
+  name: string
   label: string
   placeholders: { day: string; month: string; year: string }
+  yearRange: YearRange
   defaultValue?: string
   error?: string
   onChange?: (value: string) => void
 }
 
-export function DateOfBirthField({
+export function DatePickerField({
+  name,
   label,
   placeholders,
+  yearRange,
   defaultValue,
   error,
   onChange,
-}: DateOfBirthFieldProps) {
+}: DatePickerFieldProps) {
   const locale = useLocale()
   const initial = parseDefault(defaultValue)
 
@@ -86,7 +101,6 @@ export function DateOfBirthField({
   const [month, setMonth] = useState<string | null>(initial.month)
   const [year, setYear] = useState<string | null>(initial.year)
 
-  const currentYear = new Date().getFullYear()
   const invalid = !!error
 
   const maxDay = getDaysInMonth(
@@ -106,13 +120,7 @@ export function DateOfBirthField({
       .replace(/^./, (char) => char.toLocaleUpperCase(locale)),
   }))
 
-  const yearOptions: Option[] = Array.from(
-    { length: MAX_YEARS_BACK - MIN_AGE + 1 },
-    (_, i) => {
-      const value = String(currentYear - MIN_AGE - i)
-      return { value, label: value }
-    }
-  )
+  const yearOptions = buildYearOptions(yearRange)
 
   // Se o dia escolhido deixou de existir (ex: 31 -> fevereiro), limpa-o
   function clampDay(nextMonth: string | null, nextYear: string | null) {
@@ -170,7 +178,7 @@ export function DateOfBirthField({
         />
       </div>
 
-      <input type="hidden" name="birthDate" value={isoDate} />
+      <input type="hidden" name={name} value={isoDate} />
 
       {error && <FieldError>{error}</FieldError>}
     </Field>

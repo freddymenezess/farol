@@ -7,6 +7,7 @@ import { setPendingVerification } from "@/lib/cookies/pending-verification"
 import { loginSchema } from "@/lib/schemas/auth-schema"
 import { resolveDestination } from "@/services/auth/resolve-destination-service"
 import { redirect } from "@/i18n/navigation"
+import { ROUTES } from "@/lib/utils"
 
 import type { LoginState } from "@/types/auth-type"
 import type { Locale } from "@/types/next-intl-type"
@@ -18,7 +19,7 @@ export async function signInAction(
 ): Promise<LoginState> {
   const t = await getTranslations({
     locale,
-    namespace: "Login.messages",
+    namespace: "auth.messages",
   })
 
   const next = String(formData.get("next"))
@@ -59,7 +60,8 @@ export async function signInAction(
       }
 
       await setPendingVerification(email)
-      redirect({ href: "/sign/up/identity", locale })
+      
+      redirect({ href: ROUTES.auth.identity, locale })
     }
 
     console.error("Falha ao fazer login:", error?.message)

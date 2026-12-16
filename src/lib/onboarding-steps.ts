@@ -1,33 +1,26 @@
 import type { OnboardingRole } from "@/generated/prisma/enums"
+import { ROUTES } from "@/lib/utils"
 
-export const ROUTES = {
-  role: "/onboarding/role",
-  emigrantPersonal: "/onboarding/emigrant/data/personal",
-  emigrantEmigration: "/onboarding/emigrant/data/emigration",
-  hostPersonal: "/onboarding/host/data/personal",
-  hostAccommodate: "/onboarding/host/data/accommodate",
-  hostIdentity: "/onboarding/host/docs/identity",
-  hostResidence: "/onboarding/host/docs/residence",
-} as const
+const { onboarding } = ROUTES
 
-export type OnboardingPath = (typeof ROUTES)[keyof typeof ROUTES]
-
-const COMMON_STEPS = [ROUTES.role] as const
+const COMMON_STEPS = [onboarding.role] as const
 
 const STEPS_BY_ROLE = {
   EMIGRANT: [
     ...COMMON_STEPS,
-    ROUTES.emigrantPersonal,
-    ROUTES.emigrantEmigration,
+    onboarding.emigrant.personal,
+    onboarding.emigrant.emigration,
   ],
   HOST: [
     ...COMMON_STEPS,
-    ROUTES.hostPersonal,
-    ROUTES.hostAccommodate,
-    ROUTES.hostIdentity,
-    ROUTES.hostResidence,
+    onboarding.host.personal,
+    onboarding.host.accommodate,
+    onboarding.host.identity,
+    onboarding.host.residence,
   ],
-} as const satisfies Record<OnboardingRole, readonly OnboardingPath[]>
+} as const satisfies Record<OnboardingRole, readonly string[]>
+
+export type OnboardingPath = (typeof STEPS_BY_ROLE)[OnboardingRole][number]
 
 function getStepList(role: OnboardingRole | null): readonly OnboardingPath[] {
   return role ? STEPS_BY_ROLE[role] : COMMON_STEPS
@@ -59,4 +52,33 @@ export function nextStep(
     throw new Error(`Página ${pathname} não existe nos passos de ${role}`)
   }
   return Math.min(current + 1, getStepList(role).length)
+}
+
+const ALL_STEPS: ReadonlySet<string> = new Set([
+  ...STEPS_BY_ROLE.EMIGRANT,
+  ...STEPS_BY_ROLE.HOST,
+])
+
+export function isOnboardingPath(pathname: string): pathname is OnboardingPath {
+  return ALL_STEPS.has(pathname)
+}
+
+export function roleFromPath(pathname: string): OnboardingRole | null {
+  if ((COMMON_STEPS as readonly string[]).includes(pathname)) return null
+
+  for (const role of Object.keys(STEPS_BY_ROLE) as OnboardingRole[]) {
+    if ((STEPS_BY_ROLE[role] as readonly string[]).includes(pathname)) {
+      return role
+    }
+  }
+  return null
+}
+
+export function previousPath(
+  role: OnboardingRole | null,
+  pathname: OnboardingPath
+) {
+  const current = pathToStep(role, pathname)
+  if (current === null || current === 1) return null
+  return stepToPath(role, current - 1)
 }

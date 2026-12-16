@@ -36,11 +36,27 @@ model Region {
 
   country Country @relation(fields: [countryCode], references: [isoCode])
 
+  cities               City[]
   emigrantDestinations EmigrantProfile[] @relation("DestinationRegion")
   emigrantCurrents     EmigrantProfile[] @relation("CurrentRegion")
-  hostProfiles         HostProfile[]
 
+  @@index([countryCode])
   @@map("regions")
+}
+
+model City {
+  id         String @id @default(uuid()) @db.Uuid
+  regionId   String @map("region_id") @db.Uuid
+  geonameId  Int    @unique @map("geoname_id")
+  name       String
+  population Int?
+
+  region Region @relation(fields: [regionId], references: [id])
+
+  hostProfiles HostProfile[]
+
+  @@index([regionId])
+  @@map("cities")
 }
 
 enum Role {
@@ -85,8 +101,9 @@ model OnboardingDraft {
   answers   Json
   expiresAt DateTime        @map("expires_at")
 
-  user User @relation(fields: [userId], references: [id])
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  @@index([expiresAt])
   @@map("onboarding_drafts")
 }
 
@@ -112,23 +129,37 @@ model EmigrantProfile {
   expectedDate        DateTime?       @map("expected_date") @db.Date
   state               EmigrantState   @default(ON_THE_WAY)
 
-  user User @relation(fields: [userId], references: [id])
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   destinationRegion Region @relation("DestinationRegion", fields: [destinationRegionId], references: [id])
   currentRegion     Region @relation("CurrentRegion", fields: [currentRegionId], references: [id])
 
+  @@index([destinationRegionId])
+  @@index([currentRegionId])
   @@map("emigrant_profiles")
 }
 
+enum SpaceType {
+  PRIVATE_ROOM @map("private_room")
+  SHARED_ROOM  @map("shared_room")
+  WHOLE_PLACE  @map("whole_place")
+
+  @@map("space_type")
+}
+
 model HostProfile {
-  userId   String @id @map("user_id") @db.Uuid
-  regionId String @map("region_id") @db.Uuid
+  userId      String    @id @map("user_id") @db.Uuid
+  cityId      String    @map("city_id") @db.Uuid
+  spaceType   SpaceType @map("space_type")
+  vacancies   Int
+  description String?   @db.Text
 
-  user   User   @relation(fields: [userId], references: [id])
-  region Region @relation(fields: [regionId], references: [id])
+  user         User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  city         City              @relation(fields: [cityId], references: [id])
+  address      HostAddress?
+  verification HostVerification?
 
-  hostVerifications HostVerification[]
-
+  @@index([cityId])
   @@map("host_profiles")
 }
 
@@ -144,26 +175,38 @@ enum DocumentType {
   NATIONAL_ID @map("national_id")
   PASSPORT    @map("passport")
 
-  @@map("document_types")
+  @@map("document_type")
+}
+
+model HostAddress {
+  hostId      String  @id @map("host_id") @db.Uuid
+  addressLine String  @map("address_line")
+  postalCode  String? @map("postal_code")
+
+  host HostProfile @relation(fields: [hostId], references: [userId], onDelete: Cascade)
+
+  @@map("host_addresses")
 }
 
 model HostVerification {
-  hostId             String       @id @map("host_id") @db.Uuid
-  status             HostStatus   @default(PENDING)
-  documentType       DocumentType @map("document_type")
-  issuingCountry     String       @map("issuing_country")
-  documentNumber     String?      @map("document_number")
-  documentImagePath  String?      @map("document_image_path")
-  residenceProofPath String?      @map("residence_proof_path")
-  documentHash       String?      @map("document_hash")
-  rejectionReason    String?      @map("rejection_reason")
-  selfiePath         String?      @map("selfie_path")
-  verifiedAt         DateTime?    @map("verified_at")
-  reviewedBy         String?      @map("reviewed_by") @db.Uuid
+  hostId                  String       @id @map("host_id") @db.Uuid
+  status                  HostStatus   @default(PENDING)
+  documentType            DocumentType @map("document_type")
+  issuingCountry          String       @map("issuing_country")
+  documentNumberEncrypted String?      @map("document_number_encrypted")
+  documentFrontPath       String?      @map("document_front_path")
+  documentBackPath        String?      @map("document_back_path")
+  residenceProofPath      String?      @map("residence_proof_path")
+  selfiePath              String?      @map("selfie_path")
+  documentHash            String?      @map("document_hash")
+  rejectionReason         String?      @map("rejection_reason")
+  verifiedAt              DateTime?    @map("verified_at")
+  reviewedBy              String?      @map("reviewed_by") @db.Uuid
 
   country  Country     @relation(fields: [issuingCountry], references: [isoCode])
-  host     HostProfile @relation(fields: [hostId], references: [userId])
-  reviewed User?       @relation(fields: [reviewedBy], references: [id])
+  host     HostProfile @relation(fields: [hostId], references: [userId], onDelete: Cascade)
+  reviewed User?       @relation(fields: [reviewedBy], references: [id], onDelete: SetNull)
 
+  @@index([status])
   @@map("host_verifications")
 }

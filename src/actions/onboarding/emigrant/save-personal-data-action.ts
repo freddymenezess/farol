@@ -19,7 +19,7 @@ export async function savePersonalDataAction(
   formData: FormData
 ): Promise<PersonalDataState> {
   const user = await requireUser(locale)
-  const t = await getTranslations({ locale, namespace: "Emigrant.messages" })
+  const t = await getTranslations({ locale, namespace: "onboarding.messages" })
 
   const values = {
     firstName: String(formData.get("firstName") ?? ""),
@@ -79,5 +79,6 @@ export async function savePersonalDataAction(
   }
 
   const href = await resolveDestination(user.id, locale)
+  
   redirect({ href, locale })
 }

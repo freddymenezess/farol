@@ -9,7 +9,7 @@ import {
   getPendingVerification,
 } from "@/lib/cookies/pending-verification"
 import { createClient } from "@/lib/supabase/server"
-import { ROUTES } from "@/lib/onboarding-steps"
+import { ROUTES } from "@/lib/utils"
 
 import type { ActionResult } from "@/types/action-result-type"
 import type { Locale } from "@/types/next-intl-type"
@@ -22,7 +22,7 @@ export async function verifyCodeAction(
 ): Promise<ActionResult> {
   const t = await getTranslations({
     locale,
-    namespace: "CheckEmail.messages",
+    namespace: "auth.messages",
   })
 
   const parsed = schema.safeParse(code)
@@ -51,5 +51,5 @@ export async function verifyCodeAction(
 
   await clearPendingVerification()
 
-  redirect({ href: ROUTES.role, locale })
+  redirect({ href: ROUTES.onboarding.role, locale })
 }

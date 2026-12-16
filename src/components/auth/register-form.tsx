@@ -50,7 +50,7 @@ export function RegisterForm({
   className?: string
   locale: Locale
 }) {
-  const t = useTranslations("Register")
+  const t = useTranslations("auth.register")
   const [showPassword, setShowPassword] = useState(false)
   const [state, formAction, isPending] = useActionState<RegisterState, FormData>(
     signUpAction.bind(null, locale),

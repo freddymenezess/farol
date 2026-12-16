@@ -15,5 +15,6 @@ export async function requireOnboardingStep(pathname: OnboardingPath) {
     locale,
     pathname,
   })
+  
   return { user, draft, names, birthDate }
 }

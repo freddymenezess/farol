@@ -47,7 +47,7 @@ export function LoginForm({
   className?: string
   locale: Locale
 }) {
-  const t = useTranslations("Login")
+  const t = useTranslations("auth.login")
   const [showPassword, setShowPassword] = useState(false)
   const [state, formAction, isPending] = useActionState<LoginState, FormData>(
     signInAction.bind(null, locale),

@@ -18,7 +18,7 @@ export async function requestPasswordRecoveryAction(
 ): Promise<ActionResult<null>> {
   const t = await getTranslations({
     locale,
-    namespace: "Recover.messages",
+    namespace: "auth.messages",
   })
 
   const parsed = schema.safeParse(formData.get("email"))
@@ -47,5 +47,9 @@ export async function requestPasswordRecoveryAction(
     }
   }
 
-  return { success: true as const, data: null }
+  return {
+    success: true as const,
+    data: null,
+    message: t("successRecoverPassword"),
+  }
 }

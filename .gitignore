@@ -10,6 +10,7 @@
 
 # testing
 /coverage
+/src/app/\[locale\]/dev
 
 # next.js
 /.next/
@@ -17,6 +18,7 @@
 
 # production
 /build
+/src/generated/prisma
 
 # misc
 .DS_Store
@@ -40,5 +42,3 @@ pnpm-debug.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-
-/src/generated/prisma

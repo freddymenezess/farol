@@ -1,0 +1,139 @@
+{
+  "steps": {
+    "back": "Voltar ao passo anterior"
+  },
+  "role": {
+    "title": "Como queres fazer parte do Farol?",
+    "description": "Escolhe o papel que melhor representa a forma como queres fazer parte desta comunidade",
+    "emigrant": {
+      "title": "Emigrante",
+      "description": "Estás a preparar-te para uma nova etapa? Encontra pessoas que partilham o teu destino, troca experiências e constrói ligações que te ajudarão pelo caminho"
+    },
+    "host": {
+      "title": "Anfitrião",
+      "description": "Vives noutro país e queres ajudar quem está a começar? Partilha a tua experiência, oferece acolhimento e ajuda outras pessoas a sentirem-se em casa"
+    },
+    "continue": "Continuar"
+  },
+  "emigrant": {
+    "personal": {
+      "title": "Os teus dados pessoais",
+      "description": "Precisamos dos teus dados pessoais para dar continuidade ao teu registo",
+      "nameLabel": "Nome",
+      "firstNamePlaceholder": "Primeiro nome",
+      "lastNamePlaceholder": "Sobrenome",
+      "locationLabel": "Onde vives atualmente",
+      "countryPlaceholder": "País",
+      "regionLabel": "Província ou região",
+      "countryEmpty": "Nenhum país encontrado",
+      "regionEmpty": "Nenhuma região encontrada",
+      "regionPlaceholder": "Região",
+      "cityPlaceholder": "Cidade",
+      "submit": "Continuar",
+      "loadError": "Não foi possível carregar as cidades. Tenta escolher o país novamente",
+      "birthDateLabel": "Data de nascimento",
+      "dayPlaceholder": "Dia",
+      "monthPlaceholder": "Mês",
+      "yearPlaceholder": "Ano"
+    },
+    "emigration": {
+      "title": "O teu destino",
+      "description": "Indica para onde pretendes emigrar e qual é o teu objetivo",
+      "purposeLabel": "Qual é o teu objetivo?",
+      "purposeStudy": "Estudo",
+      "purposeWork": "Trabalho",
+      "destinationLabel": "País e região de destino",
+      "countryPlaceholder": "Seleciona o país",
+      "regionPlaceholder": "Seleciona a região",
+      "countryEmpty": "Nenhum países encontrado",
+      "regionEmpty": "Nenhuma região encontrada",
+      "expectedDateLabel": "Data prevista de chegada (opcional)",
+      "dayPlaceholder": "Dia",
+      "monthPlaceholder": "Mês",
+      "yearPlaceholder": "Ano",
+      "submit": "Continuar"
+    }
+  },
+  "host": {
+    "personal": {
+      "title": "Os teus dados pessoais",
+      "description": "Precisamos dos teus dados pessoais para dar continuidade ao teu registo",
+      "nameLabel": "Nome",
+      "firstNamePlaceholder": "Primeiro nome",
+      "middleNamesPlaceholder": "Nomes do meio",
+      "lastNamePlaceholder": "Sobrenome",
+      "submit": "Continuar",
+      "loadError": "Não foi possível carregar as cidades. Tenta escolher o país novamente",
+      "birthDateLabel": "Data de nascimento",
+      "dayPlaceholder": "Dia",
+      "monthPlaceholder": "Mês",
+      "yearPlaceholder": "Ano"
+    },
+    "accommodate": {
+      "title": "O teu alojamento",
+      "description": "Indica onde fica e o que podes oferecer a quem vai emigrar",
+      "loadError": "Não foi possível carregar a lista. Tenta novamente.",
+      "locationLabel": "Localização do alojamento",
+      "countryPlaceholder": "País",
+      "countryEmpty": "Nenhum país encontrado",
+      "regionPlaceholder": "Região",
+      "regionEmpty": "Nenhuma região encontrada",
+      "cityPlaceholder": "Cidade/Província",
+      "cityEmpty": "Nenhuma cidade encontrada",
+      "addressLabel": "Morada e código postal",
+      "addressPlaceholder": "Rua, número e bairro",
+      "postalCodePlaceholder": "Código postal (opcional)",
+      "spaceTypeLabel": "Tipo de espaço",
+      "spaceTypes": {
+        "privateRoom": {
+          "title": "Quarto privado",
+          "description": "O hóspede fica num quarto só para si",
+          "short": "Quarto privado"
+        },
+        "sharedRoom": {
+          "title": "Quarto partilhado",
+          "description": "O hóspede partilha o quarto com outras pessoas",
+          "short": "Quarto partilhado"
+        },
+        "wholePlace": {
+          "title": "Casa ou apartamento inteiro",
+          "description": "O hóspede fica com o espaço todo para si",
+          "short": "Espaço inteiro"
+        }
+      },
+      "vacanciesLabel": "Vagas disponíveis",
+      "vacanciesPlaceholder": "Escolhe o número de vagas",
+      "descriptionLabel": "Descrição (opcional)",
+      "descriptionPlaceholder": "Fala do espaço e das condições: transportes perto, regras da casa...",
+      "submit": "Continuar"
+    }
+  },
+  "messages": {
+    "firstNameRequired": "O primeiro nome é obrigatório",
+    "firstNameTooLong": "O primeiro nome não pode ultrapassar 60 caracteres",
+    "middleNamesTooLong": "Os nomes do meio não podem ultrapassar 120 caracteres",
+    "middleNamesRequired": "Os nomes do meio são obrigatórios",
+    "lastNameRequired": "O apelido é obrigatório",
+    "lastNameTooLong": "O apelido não pode ultrapassar 60 caracteres",
+    "currentRegionInvalid": "Seleciona uma região válida",
+    "cityInvalid": "Seleciona uma cidade válida",
+    "saveError": "Não foi possível guardar os teus dados. Tenta novamente mais tarde",
+    "birthDateRequired": "A data de nascimento é obrigatória",
+    "birthDateInvalid": "Introduz uma data de nascimento válida",
+    "birthDateFuture": "A data de nascimento não pode estar no futuro",
+    "birthDateUnderage": "Tens de ter 18 anos ou mais para usar o Farol",
+    "noRoleSelected": "Escolhe um papel para continuar",
+    "draftExpired": "O tempo para concluir este processo expirou. Começa novamente",
+    "failedSaveRole": "Não foi possível guardar a tua escolha. Tenta novamente",
+    "loadError": "Não foi possível carregar as cidades. Tenta escolher o país novamente",
+    "finalizeError": "Não foi possível guardar os teus dados. Tenta novamente mais tarde",
+    "invalidSpaceType": "Escolha um espaço válido",
+    "vacanciesInvalid": "A quantidade de vagas disponíveis deve ser um número",
+    "vacanciesTooLow": "Digite um número válido de vagas",
+    "vacanciesTooHigh": "A quantidade de vagas disponíveis permitidos é 10",
+    "descriptionTooLong": "Reduza o tamanho da descrição",
+    "addressTooShort": "Endereço muito curto",
+    "addressTooLong": "Endereço muito longo",
+    "postalCodeTooLong": "Código postal muito longo"
+  }
+}

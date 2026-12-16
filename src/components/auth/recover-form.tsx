@@ -1,7 +1,6 @@
 "use client"
 
-import { useActionState, useEffect } from "react"
-import { useSearchParams } from "next/navigation"
+import { useActionState, useEffect, useRef } from "react"
 import { useTranslations } from "next-intl"
 import { toast } from "sonner"
 
@@ -17,6 +16,7 @@ import {
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { requestPasswordRecoveryAction } from "@/actions/auth/recover-action"
+import { consumeAuthErrorAction } from "@/actions/auth/consume-error-action"
 import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
@@ -35,24 +35,37 @@ export function RecoverForm({
   className?: string
   locale: Locale
 }) {
-  const t = useTranslations("Recover")
+  const t = useTranslations("auth.recover")
   const [state, formAction, isPending] = useActionState<
     RequestPasswordRecoveryState,
     FormData
   >(requestPasswordRecoveryAction.bind(null, locale), initialState)
 
-  const searchParams = useSearchParams()
-  const urlError = searchParams.get("error") || undefined
+  const recoveryErrorHandled = useRef(false)
 
   useEffect(() => {
-    if (urlError) {
-      toast.error(t("messages.error"))
-    } else if (!state.success && state.error) {
+    if (recoveryErrorHandled.current) return
+
+    recoveryErrorHandled.current = true
+
+    async function consumeError() {
+      const error = await consumeAuthErrorAction()
+
+      if (error) {
+        toast.error(error)
+      }
+    }
+
+    consumeError()
+  }, [])
+
+  useEffect(() => {
+    if (!state.success && state.error) {
       toast.error(state.error)
     } else if (state.success) {
       toast.success(t("messages.success"))
     }
-  }, [state, t, urlError])
+  }, [state, t])
 
   return (
     <Card className={cn("w-full max-w-md shadow-none ring-0", className)}>

@@ -1,4 +1,4 @@
-import { Logo } from "@/components/ui/logo"
+import { OnboardingHeader } from "@/components/onboarding/onboarding-header"
 
 export default function RootLayout({
   children,
@@ -7,7 +7,7 @@ export default function RootLayout({
 }) {
   return (
     <section className="flex min-h-svh flex-col items-center bg-card">
-      <Logo className="max-w-md" />
+      <OnboardingHeader />
       <div className="flex w-full flex-1 items-center justify-center">
         {children}
       </div>

@@ -1,27 +1,29 @@
 import { prisma } from "@/lib/prisma"
-import { emigrantAnswersSchema } from "@/lib/schemas/onboarding/answers-schema"
-import { ROUTES, nextStep } from "@/lib/onboarding-steps"
+import { ROUTES } from "@/lib/utils"
+import { nextStep } from "@/lib/onboarding-steps"
 import { newDraftExpiry } from "@/services/onboarding/save-draft-service"
 
+import type { EmigrantAnswers } from "@/lib/schemas/onboarding/shared/answers-schema"
 import type { EmigrantPersonalData } from "@/lib/schemas/onboarding/emigrant/personal-data-schema"
 
 export async function saveEmigrantPersonalData(
   userId: string,
-  input: EmigrantPersonalData
+  payload: EmigrantPersonalData
 ) {
-  const { currentRegionId, birthDate, ...names } = input
+  const { currentRegionId, birthDate, ...names } = payload
 
   await prisma.$transaction(async (tx) => {
     const draft = await tx.onboardingDraft.findUniqueOrThrow({
       where: { userId },
+      select: { role: true, answers: true },
     })
-    const previous = emigrantAnswersSchema.safeParse(draft.answers).data ?? {}
+    const previous = draft.answers as EmigrantAnswers
 
     await tx.user.update({
       where: { id: userId },
       data: {
         ...names,
-        birthDate
+        birthDate: new Date(birthDate),
       },
     })
 
@@ -29,7 +31,7 @@ export async function saveEmigrantPersonalData(
       where: { userId },
       data: {
         answers: { ...previous, currentRegionId },
-        step: nextStep(draft.role, ROUTES.emigrantPersonal),
+        step: nextStep(draft.role, ROUTES.onboarding.emigrant.personal),
         expiresAt: newDraftExpiry(),
       },
     })

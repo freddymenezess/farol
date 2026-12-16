@@ -1,7 +1,7 @@
 import { PersonalDataForm } from "@/components/onboarding/emigrant/personal-data-form"
 import { requireOnboardingStep } from "@/helpers/onboarding-helper"
-import { ROUTES } from "@/lib/onboarding-steps"
-import { emigrantAnswersSchema } from "@/lib/schemas/onboarding/answers-schema"
+import { ROUTES } from "@/lib/utils"
+import { emigrantAnswersSchema } from "@/lib/schemas/onboarding/shared/answers-schema"
 import {
   getCountries,
   getRegionWithCountry,
@@ -15,7 +15,9 @@ export default async function Page({
 }: {
   params: Promise<{ locale: Locale }>
 }) {
-  const { draft, names, birthDate } = await requireOnboardingStep(ROUTES.emigrantPersonal)
+  const { draft, names, birthDate } = await requireOnboardingStep(
+    ROUTES.onboarding.emigrant.personal
+  )
   const { locale } = await params
 
   const answers = emigrantAnswersSchema.safeParse(draft?.answers).data ?? {}

@@ -28,7 +28,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { DateOfBirthField } from "@/components/onboarding/date-of-birth-field"
+import { DatePickerField } from "@/components/onboarding/date-picker-field"
 import { cn, messages } from "@/lib/utils"
 import { savePersonalDataAction } from "@/actions/onboarding/emigrant/save-personal-data-action"
 
@@ -66,7 +66,7 @@ export function PersonalDataForm({
   draft: EmigrantPersonalDefaults
   countries: CountryOption[]
 }) {
-  const t = useTranslations("Emigrant.personalData")
+  const t = useTranslations("onboarding.emigrant.personal")
   const [state, formAction, isPending] = useActionState<
     PersonalDataState,
     FormData
@@ -84,6 +84,8 @@ export function PersonalDataForm({
     firstName.trim() && lastName.trim() && countryCode && regionId && birthDate
   )
   const regionDisabled = !countryCode || regions.length === 0
+
+  const currentYear = new Date().getFullYear()
 
   const errors = state.success ? {} : state.error
   const selectedRegion = regions.find((r) => r.id === regionId) ?? null
@@ -162,10 +164,16 @@ export function PersonalDataForm({
               <FieldError errors={messages(errors.lastName)} />
             </Field>
 
-            <DateOfBirthField
-              label="Data de Nascimento"
-              placeholders={{ day: "Dia", month: "Mês", year: "Ano" }}
+            <DatePickerField
+              name="birthDate"
+              label={t("birthDateLabel")}
+              placeholders={{
+                day: t("dayPlaceholder"),
+                month: t("monthPlaceholder"),
+                year: t("yearPlaceholder"),
+              }}
               defaultValue={draft.birthDate}
+              yearRange={{ from: currentYear - 18, to: currentYear - 150 }}
               onChange={setBirthDate}
             />
 

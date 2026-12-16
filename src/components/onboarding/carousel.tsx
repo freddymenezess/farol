@@ -10,7 +10,6 @@ import {
   CarouselItem,
 } from "@/components/ui/carousel"
 
-// Troca pelas fotos reais (emigrantes e anfitriões) em /public/images/auth/.
 const slides = [
   "/images/onboarding/farol-emigrant.webp"
 ]

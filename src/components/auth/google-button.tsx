@@ -29,7 +29,7 @@ export function GoogleButton({ next }: { next?: string }) {
     }
   }
 
-  const t = useTranslations("Login")
+  const t = useTranslations("common.button")
 
   return (
     <Button
